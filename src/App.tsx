@@ -5,16 +5,13 @@ import {
   BookOpen,
   CalendarDays,
   Check,
-  ChevronDown,
   FileText,
   Menu,
   Sprout,
   X,
   ShieldCheck,
-  Wallet,
   Plus,
   Cloud,
-  Leaf,
 } from "lucide-react";
 import {
   KEY,
@@ -198,7 +195,7 @@ const faqs = [
   ],
   [
     "지금 실제로 신청할 수 있는 서비스인가요?",
-    "아니요. 수강 먼저는 공모전 제안 프로토타입입니다. 모든 조회·심사·약정·지급은 가상 체험이며, 월별 지급과 고용24 연계는 2단계 제안 기능입니다. 실제 지원은 공식 기관에서 확인해야 합니다.",
+    "아니요. 선배움은 공모전 제안 프로토타입입니다. 모든 조회·심사·약정·지급은 가상 체험이며, 월별 지급과 고용24 연계는 2단계 제안 기능입니다. 실제 지원은 공식 기관에서 확인해야 합니다.",
   ],
 ];
 function load(): State {
@@ -278,13 +275,11 @@ export default function App() {
     navigate("home");
     setTimeout(
       () =>
-        document
-          .getElementById(id)
-          ?.scrollIntoView({
-            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-              ? "instant"
-              : "smooth",
-          }),
+        document.getElementById(id)?.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        }),
       30,
     );
   }
@@ -339,6 +334,11 @@ export default function App() {
       setNotice(
         "먼저 모의 지원 확인을 완료해 주세요. 추가 확인이 필요하다면 보완 확인을 진행할 수 있어요.",
       );
+      requestAnimationFrame(() => {
+        const message = document.getElementById("support-feedback");
+        message?.focus({ preventScroll: true });
+        message?.scrollIntoView({ block: "center", behavior: "instant" });
+      });
       return;
     }
     setBusy(true);
@@ -388,14 +388,25 @@ export default function App() {
     return (
       <div className="field">
         <label htmlFor={k}>{label}</label>
-        <input
-          id={k}
-          type={type}
-          value={s.form[k]}
-          onChange={(e) => edit(k, e.target.value)}
-          aria-invalid={!!errors[k]}
-          aria-describedby={errors[k] ? k + "-error" : undefined}
-        />
+        {k === "info" ? (
+          <textarea
+            id={k}
+            rows={3}
+            value={s.form[k]}
+            onChange={(e) => edit(k, e.target.value)}
+            aria-invalid={!!errors[k]}
+            aria-describedby={errors[k] ? k + "-error" : undefined}
+          />
+        ) : (
+          <input
+            id={k}
+            type={type}
+            value={s.form[k]}
+            onChange={(e) => edit(k, e.target.value)}
+            aria-invalid={!!errors[k]}
+            aria-describedby={errors[k] ? k + "-error" : undefined}
+          />
+        )}
         {errors[k] && (
           <p className="error" id={k + "-error"}>
             {errors[k]}
@@ -438,7 +449,7 @@ export default function App() {
             <BookOpen size={24} />
             <Sprout size={18} />
           </span>
-          수강 먼저<span className="brand-dot">.</span>
+          선배움<span className="brand-dot">.</span>
         </button>
         <button
           className="mobile-menu icon-button"
@@ -466,32 +477,33 @@ export default function App() {
       {page === "home" ? (
         <main>
           <section className="hero">
-            <div className="hero-copy">
-              <Tag>청년의 시작을 앞당기는 제안</Tag>
-              <h1>
-                수강료가 없어도,
-                <br />
-                <span>배움은 먼저.</span>
-                <span className="title-spark">✳</span>
-              </h1>
-              <p>
-                청구서로 신청하고, 무상지원부터 확인하세요.
-                <br />
-                실제로 지급된 금액만 빚으로 남도록.
-              </p>
-              <div className="actions centered">
-                <button className="button primary" onClick={() => begin()}>
-                  청구서로 시작하기 <ArrowRight size={19} />
-                </button>
-                <button className="button white" onClick={() => begin(true)}>
-                  지원 씨 사례 체험 <ArrowUpRight size={18} />
-                </button>
+            <div className="hero-layout container">
+              <div className="hero-copy">
+                <Tag>청년의 시작을 앞당기는 제안</Tag>
+                <h1>
+                  결제보다
+                  <br />
+                  <span>배움이 먼저.</span>
+                </h1>
+                <p>
+                  청구서로 신청하고, 무상지원부터 확인하세요.
+                  <br />
+                  실제로 지급된 금액만 빚으로 남도록.
+                </p>
+                <div className="actions centered">
+                  <button className="button primary" onClick={() => begin()}>
+                    청구서로 시작하기 <ArrowRight size={19} />
+                  </button>
+                  <button className="button white" onClick={() => begin(true)}>
+                    지원 씨 사례 체험 <ArrowUpRight size={18} />
+                  </button>
+                </div>
+                <small className="hero-footnote">
+                  월 단위 지급까지 담은 미래 이용 흐름을 경험해 보세요.
+                </small>
               </div>
-              <small className="hero-footnote">
-                월 단위 지급까지 담은 미래 이용 흐름을 경험해 보세요.
-              </small>
+              <FlowArt />
             </div>
-            <FlowArt />
             <div className="hero-bottom">
               <span>납부 전 신청</span>
               <span>무상지원 먼저</span>
@@ -515,7 +527,7 @@ export default function App() {
                   수강료를 먼저 낼 여유가 없다면 어떨까요?
                 </p>
                 <p>
-                  수강 먼저는 심사 기준을 낮추는 대신
+                  선배움은 심사 기준을 낮추는 대신
                   <br />
                   <b>돈을 마련해야 하는 순서를 바꿉니다.</b>
                 </p>
@@ -537,7 +549,7 @@ export default function App() {
           <section className="features" id="how">
             <div className="container">
               <div className="section-intro">
-                <Tag>수강 먼저의 세 가지 장치</Tag>
+                <Tag>선배움의 세 가지 장치</Tag>
                 <h2>
                   순서가 바뀌면,
                   <br className="mobile-only" /> 시작이 달라져요.
@@ -574,23 +586,46 @@ export default function App() {
                 aria-labelledby={"tab-" + tab}
               >
                 <div className={"feature-art art-" + tab}>
-                  <span className="orb orb-1">
-                    <FileText />
-                  </span>
-                  <span className="orb orb-2">
-                    <CalendarDays />
-                  </span>
-                  <span className="orb orb-3">
-                    <Wallet />
-                  </span>
-                  <div className="art-ring">
-                    <Icon kind={features[tab].kind} size={80} />
+                  <div className="diagram-heading">
+                    <Icon kind={features[tab].kind} size={32} />
+                    <span>
+                      {
+                        [
+                          "지원금을 먼저 빼면",
+                          "신청의 순서를 바꾸면",
+                          "두 달 뒤 중단하면",
+                        ][tab]
+                      }
+                    </span>
                   </div>
-                  <div className="art-caption">
-                    {features[tab].name}
-                    <ArrowRight />
+                  <div className="diagram-rows" key={tab}>
+                    {[
+                      [
+                        ["청구 금액", "240만 원"],
+                        ["무상지원 확인", "−132만 원"],
+                        ["남은 금액만 심사", "108만 원"],
+                      ],
+                      [
+                        ["01 · 신청", "결제 전 청구서"],
+                        ["02 · 확인", "지원 확인 · 심사"],
+                        ["03 · 시작", "약정 · 지급 · 수강"],
+                      ],
+                      [
+                        ["승인된 금액", "108만 원"],
+                        ["미지급 회차 취소", "54만 원"],
+                        ["실제 지급 · 채무", "54만 원"],
+                      ],
+                    ][tab].map(([label, value], i) => (
+                      <div
+                        className={i === 2 ? "diagram-result" : ""}
+                        key={label}
+                      >
+                        <span>{label}</span>
+                        <strong>{value}</strong>
+                      </div>
+                    ))}
                   </div>
-                  <span className="art-star">✧</span>
+                  <small>가상 사례 · 4개월 과정 · 지원 55% 가정</small>
                 </div>
                 <div className="feature-copy">
                   <span className="eyebrow">{features[tab].label}</span>
@@ -810,7 +845,7 @@ export default function App() {
               수강료 앞에서 멈추지 않도록.
             </h2>
             <button className="button primary" onClick={() => begin()}>
-              수강 먼저 체험하기 <ArrowRight size={18} />
+              선배움 체험하기 <ArrowRight size={18} />
             </button>
           </section>
         </main>
@@ -865,7 +900,7 @@ export default function App() {
               <span>STEP {String(s.step).padStart(2, "0")} / 04</span>
               <span>입력과 진행 자동 저장</span>
             </div>
-            {notice && (
+            {notice && s.step !== 2 && (
               <div role="status" className="notice">
                 {notice}
               </div>
@@ -920,14 +955,17 @@ export default function App() {
                         id="route"
                         value={s.form.route}
                         onChange={(e) => edit("route", e.target.value)}
+                        aria-describedby="route-description"
                       >
-                        <option value="card">
-                          내일배움카드 본인부담금 · 카드 결제 제안 경로
-                        </option>
-                        <option value="direct">
-                          일반 과정 · 교육기관 직접 지급
-                        </option>
+                        <option value="card">내일배움카드 본인부담금</option>
+                        <option value="direct">일반 과정</option>
                       </select>
+                      <p id="route-description" className="field-help">
+                        제안 경로: {path}
+                        {s.form.route === "card"
+                          ? " · 기관 직접 수납은 협의 과제입니다."
+                          : ""}
+                      </p>
                     </div>
                   </div>
                   <div className="upload">
@@ -1160,7 +1198,22 @@ export default function App() {
                     고용24 안내 <ArrowUpRight size={16} />
                   </button>
                 </div>
-                <div className="actions">
+                {notice && (
+                  <div
+                    id="support-feedback"
+                    role="status"
+                    className="notice"
+                    tabIndex={-1}
+                  >
+                    {notice}
+                  </div>
+                )}
+                <p className="muted">
+                  {s.confirmed
+                    ? "지원 확인이 완료됐어요. 아래 버튼으로 모의 심사를 진행하세요."
+                    : "먼저 ‘모의 지원 확인 완료’를 누른 뒤, 남은 금액만 심사 신청해 주세요."}
+                </p>
+                <div className="actions support-actions">
                   <button
                     className="button white"
                     onClick={() => {
@@ -1458,9 +1511,9 @@ export default function App() {
       <footer>
         <div className="container">
           <div className="footer-brand">
-            <BookOpen /> 수강 먼저.
+            <BookOpen /> 선배움.
           </div>
-          <p>청년의 시작을 앞당기는 순서의 변화.</p>
+          <p>청구서로 신청하고, 무상지원부터 확인하는 청년 수강료 지원 제안</p>
           <small>
             2026 서민금융진흥원 대국민 혁신 아이디어 공모전 제안
             <br />

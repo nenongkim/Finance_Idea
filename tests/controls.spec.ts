@@ -32,7 +32,7 @@ test("모든 소개 내비게이션 및 진입 CTA", async ({ page }) => {
     "청구서로 시작하기",
     "직접 체험해 보기",
     "지원 씨의 처음부터 따라가기",
-    "수강 먼저 체험하기",
+    "선배움 체험하기",
   ]) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(page.locator(".workspace")).toBeVisible();
